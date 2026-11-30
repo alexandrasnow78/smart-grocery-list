@@ -1,37 +1,61 @@
-
 # Smart Grocery List App
 
-A menu-driven grocery list application developed in Python. The program allows users to manage grocery items and saves their list between sessions.
+A menu-driven grocery list application developed using Python and SQLite. The program allows users to manage grocery items, track purchased items, and automatically save their grocery list between sessions using a relational database.
 
 ## Features
 
 - Add grocery items to a list
 - View a numbered and formatted grocery list
 - Remove items using case-insensitive matching
-- Save grocery items to a text file
-- Automatically load previously saved items
-- Handle empty lists and invalid menu selections
+- Mark grocery items as checked
+- Display visual checkmarks beside purchased items
+- Clear all checked items while retaining unchecked items
+- Automatically create and connect to a SQLite database
+- Maintain persistent data between sessions
+- Handle empty lists, nonexistent items, and invalid menu selections
+- Use parameterized SQL queries for secure database interactions
 
 ## Technologies Used
 
 - Python
-- Text file handling
+- SQL
+- SQLite
+- Python sqlite3 module
+- Visual Studio Code
+- GitHub
 
 ## How to Run
 
-1. Make sure Python is installed.
-2. Download the Python file from this repository.
-3. Run the program using Python.
-4. Follow the on-screen menu to manage your grocery list.
-5. Select Exit to save your changes.
+1. Make sure Python 3 is installed.
+2. Download `grocery_app_sqlite.py` from this repository.
+3. Run the program using the following command:
 
-## What I Learned
+   `python grocery_app_sqlite.py`
 
-This project helped me practice Python functions, loops, conditional statements, lists, and file handling. I also learned how to organize code into reusable functions and improve the user experience through formatted menus.
+4. The SQLite database will automatically be created when the program runs.
+5. Follow the on-screen menu to manage your grocery list.
+6. Select Exit to close the application and database connection.
 
-## Future Improvements
+All database changes are saved automatically as items are added, updated, or removed.
 
-- Add weekly reminders for frequently purchased items
-- Organize grocery items by category
-- Improve input validation and error handling
+## Database Design
 
+The application uses a SQLite database containing a `grocery_items` table with the following columns:
+
+| Column | Data Type | Purpose |
+|---|---|---|
+| item_id | INTEGER | Unique primary key |
+| name | TEXT | Grocery item name |
+| quantity | INTEGER | Item quantity (currently defaults to 1) |
+| checked | INTEGER | Checked or unchecked status |
+
+The application implements all four CRUD operations:
+
+- **Create (INSERT):** Add grocery items
+- **Read (SELECT):** Retrieve and display grocery items
+- **Update (UPDATE):** Mark items as checked
+- **Delete (DELETE):** Remove individual items or clear checked items
+
+## Project Development
+
+The original version of this application used text-file storage
